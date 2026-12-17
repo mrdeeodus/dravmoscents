@@ -9,6 +9,7 @@
   --text: #1f1a12;
   --muted: #6f6556;
   --line: rgba(160, 125, 50, 0.22);
+  --frame: #e7e5e0;
   --gold: #b48a33;
   --gold-2: #d9b86c;
   --gold-3: #8c6820;
@@ -25,6 +26,7 @@
   --text: #f3ead2;
   --muted: #b9c4b5;
   --line: rgba(212, 175, 55, 0.24);
+  --frame: #e2e1dc;
   --gold: #d4af37;
   --gold-2: #f0d47e;
   --gold-3: #a8841f;
@@ -205,11 +207,14 @@ p { margin: 0 0 1em; }
 }
 .hero__card img { width: 100%; height: 100%; object-fit: cover; }
 .hero__card:nth-child(1) { transform: translateY(-10px) rotate(-5deg); }
-.hero__card:nth-child(2) { width: clamp(180px, 29vw, 320px); z-index: 2; outline: 1px solid var(--gold); outline-offset: 10px; overflow: visible; }
-.hero__card:nth-child(2) img { border-radius: inherit; }
+.hero__card:nth-child(2) { width: clamp(180px, 29vw, 320px); z-index: 2; outline: 1px solid var(--gold); outline-offset: 10px; }
 .hero__card:nth-child(3) { transform: translateY(-10px) rotate(5deg); }
 .hero__card:hover { transform: translateY(-16px) rotate(0); }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- image frames ---------- */
+.hero__card, .card__media, .feature__media > img, .feature__media--duo img,
+.gallery figure, .reel { border: var(--frame-w, 6px) solid var(--frame); }
 
 /* ---------- marquee ---------- */
 .marquee { background: var(--gold-grad); color: var(--on-gold); overflow: hidden; padding: 1rem 0; }
@@ -327,7 +332,6 @@ p { margin: 0 0 1em; }
 .feature__media--duo img:first-child { width: 82%; aspect-ratio: 4/5; }
 .feature__media--duo img:last-child {
   position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 3/4;
-  border: 6px solid var(--bg); transition: border-color .5s;
 }
 .feature__copy { max-width: 32rem; }
 .feature__copy p:not(.eyebrow) { color: var(--muted); font-weight: 300; font-size: 1.05rem; }
@@ -347,7 +351,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- reels ---------- */
 .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1020px; margin: 0 auto; align-items: stretch; }
-.reel { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 9/15; border: 1px solid rgba(212,175,55,.3); background: #000; }
+.reel { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 9/15; background: #000; }
 .reel video { width: 100%; height: 100%; object-fit: cover; }
 .reel figcaption {
   position: absolute; inset: auto 0 0 0; padding: 3rem 1.3rem 1.2rem;
@@ -469,6 +473,7 @@ p { margin: 0 0 1em; }
 }
 
 @media (max-width: 600px) {
+  :root { --frame-w: 4px; }
   .container { width: min(1200px, 100% - 32px); }
   .header__inner { height: 66px; }
   .nav { inset: 66px 0 auto 0; }
