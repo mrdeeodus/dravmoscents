@@ -8,75 +8,29 @@
 const WHATSAPP_NUMBER = "2348032155388";
 
 /* ▼▼▼ EDIT THIS: products. Add a price like "₦25,000" or leave "" to show
-   "Price on request". `pos` controls which part of the photo is shown, `zoom` how close it crops in. */
+   "Price on request". `tag` is optional — leave "" for none. */
 const PRODUCTS = [
   // ---- Perfume oils ----
-  { name: "Oud Al Anwar", cat: "perfume", label: "Perfume Oil", tag: "Bestseller",
-    notes: "Deep, smoky oud wrapped in warm amber — a regal scent that commands the room.",
-    img: "trio-petals.webp", pos: "22% 35%", price: "", zoom: 1.9 },
+  { name: "Oud Al Anwar", cat: "perfume", label: "Perfume Oil", tag: "",
+    notes: "Deep, warm oud with a regal finish.", img: "p-oud.webp", price: "" },
   { name: "Empress", cat: "perfume", label: "Perfume Oil", tag: "For Her",
-    notes: "Soft florals and golden musk — graceful, feminine and unforgettable.",
-    img: "lineup-gold.webp", pos: "12% 78%", price: "", zoom: 1.9 },
-  { name: "Royalty", cat: "perfume", label: "Perfume Oil", tag: "Signature",
-    notes: "Rich, opulent and smooth — made for the moments you want to be remembered.",
-    img: "trio-petals.webp", pos: "50% 92%", price: "", zoom: 1.9 },
+    notes: "Graceful, feminine and unforgettable.", img: "p-empress.webp", price: "" },
+  { name: "Royalty", cat: "perfume", label: "Perfume Oil", tag: "",
+    notes: "Rich, opulent and smooth.", img: "p-royalty.webp", price: "" },
   { name: "Classic Man", cat: "perfume", label: "Perfume Oil", tag: "For Him",
-    notes: "Timeless woods and spice — confident, polished and effortlessly masculine.",
-    img: "gift-noir.webp", pos: "12% 92%", price: "", zoom: 2.0 },
-  { name: "Deep Crush", cat: "perfume", label: "Perfume Oil", tag: "New",
-    notes: "A sweet, magnetic blend that draws people closer. Irresistible by design.",
-    img: "gift-thankyou.webp", pos: "88% 78%", price: "", zoom: 2.0 },
+    notes: "Timeless, confident and polished.", img: "p-classic.webp", price: "" },
+  { name: "Deep Crush", cat: "perfume", label: "Perfume Oil", tag: "",
+    notes: "Sweet, magnetic and irresistible.", img: "p-deepcrush.webp", price: "" },
 
-  // ---- Humra ----
-  { name: "Zainab", cat: "humra", label: "Humra · 50ml", tag: "Humra",
-    notes: "Rich · Warm · Elegant",
-    img: "humra-zainab.webp", pos: "50% 50%", price: "" },
-  { name: "Milk Humra", cat: "humra", label: "Humra · 50ml", tag: "Humra",
-    notes: "Soft · Creamy · Comforting",
-    img: "humra-milk.webp", pos: "50% 50%", price: "" },
-  { name: "Dhufr Humra", cat: "humra", label: "Humra · 50ml", tag: "Humra",
-    notes: "Pure · Classy · Soothing",
-    img: "humra-dhufr.webp", pos: "50% 50%", price: "" },
-  { name: "Yerwa", cat: "humra", label: "Humra · 50ml", tag: "Humra",
-    notes: "Fresh · Floral · Refreshing",
-    img: "humra-yerwa.webp", pos: "50% 50%", price: "" },
-
-  // ---- Incense & home ----
-  { name: "Aura Halut", cat: "home", label: "Turaren Wuta", tag: "Incense",
-    notes: "A warm, resinous incense that lingers beautifully through the home.",
-    img: "home-trio.webp", pos: "15% 30%", price: "", zoom: 1.7 },
-  { name: "Euphoria Sandal Balls", cat: "home", label: "Turaren Wuta", tag: "Incense",
-    notes: "Hand-rolled sandalwood balls — creamy, calming and long-burning.",
-    img: "home-trio.webp", pos: "15% 72%", price: "", zoom: 1.7 },
-  { name: "Scented Harmony", cat: "home", label: "Room & Linen Mist", tag: "Mist",
-    notes: "A golden mist for rooms, curtains and fabrics. Your signature, everywhere.",
-    img: "home-trio.webp", pos: "88% 55%", price: "", zoom: 1.5 },
-  { name: "Luban Incense", cat: "home", label: "Turaren Wuta", tag: "Incense",
-    notes: "Pure frankincense — cleansing, spiritual and deeply aromatic.",
-    img: "incense-box.webp", pos: "72% 82%", price: "", zoom: 2.0 },
-  { name: "Sandal Sticks", cat: "home", label: "Turaren Wuta", tag: "Incense",
-    notes: "Classic sandalwood sticks for a soft, elegant atmosphere.",
-    img: "incense-box.webp", pos: "28% 82%", price: "", zoom: 2.0 },
-  { name: "Farce & Sandal Flake", cat: "home", label: "Turaren Wuta", tag: "Incense",
-    notes: "Two rich blends for festive gatherings and everyday luxury.",
-    img: "incense-box.webp", pos: "45% 52%", price: "", zoom: 1.9 },
-
-  // ---- Gift sets ----
-  { name: "Signature Gift Box", cat: "gift", label: "Gift Set · 3 Oils", tag: "Gift",
-    notes: "Classic Man, Oud Al Anwar & Royalty in a ribboned keepsake box with thank-you card.",
-    img: "gift-noir.webp", pos: "50% 40%", price: "" },
-  { name: "The Thank-You Box", cat: "gift", label: "Gift Set · 3 Oils", tag: "Gift",
-    notes: "Three oils of your choice nestled in gold, with a heartfelt note inside.",
-    img: "gift-thankyou.webp", pos: "50% 50%", price: "" },
-  { name: "Humra Gift Box", cat: "gift humra", label: "Gift Set · 4 Humra", tag: "Gift",
-    notes: "Zainab, Milk Humra, Dhufr Humra & Yerwa — the essence of memories.",
-    img: "humra-box.webp", pos: "30% 50%", price: "" },
-  { name: "Incense Collection Box", cat: "gift home", label: "Gift Set · 6 Jars", tag: "Gift",
-    notes: "Aura Halut, Euphoria, Farce, Sandal Flake, Sandal Sticks & Luban.",
-    img: "incense-box.webp", pos: "50% 35%", price: "" },
-  { name: "The Noir Edition", cat: "gift perfume", label: "Gift Set · 5 Oils", tag: "Limited",
-    notes: "Five signatures in black-label bottles with our gold shopping bag.",
-    img: "lineup-noir.webp", pos: "40% 70%", price: "" },
+  // ---- Humra (notes taken from the bottle labels) ----
+  { name: "Zainab", cat: "humra", label: "Humra · 50ml", tag: "",
+    notes: "Rich · Warm · Elegant", img: "humra-zainab.webp", price: "" },
+  { name: "Milk Humra", cat: "humra", label: "Humra · 50ml", tag: "",
+    notes: "Soft · Creamy · Comforting", img: "humra-milk.webp", price: "" },
+  { name: "Dhufr Humra", cat: "humra", label: "Humra · 50ml", tag: "",
+    notes: "Pure · Classy · Soothing", img: "humra-dhufr.webp", price: "" },
+  { name: "Yerwa", cat: "humra", label: "Humra · 50ml", tag: "",
+    notes: "Fresh · Floral · Refreshing", img: "humra-yerwa.webp", price: "" },
 ];
 
 /* ---------- WhatsApp links ---------- */
@@ -94,47 +48,32 @@ function wireWhatsApp(root = document) {
 }
 
 /* ---------- Products ---------- */
-function renderProducts() {
-  const grid = document.getElementById("products");
-  grid.innerHTML = PRODUCTS.map((p) => {
-    const msg = `Hello Dravmo Scents! I'd like to order: ${p.name} (${p.label}). Please share price & availability.`;
-    return `
-      <article class="card reveal" data-cat="${p.cat}">
-        <div class="card__media">
-          <img src="assets/img/${p.img}" alt="${p.name} by Dravmo Scents" loading="lazy" style="object-position:${p.pos};transform-origin:${p.pos};--z:${p.zoom || 1}">
-          <span class="card__tag">${p.tag}</span>
+function cardHTML(p) {
+  const msg = `Hello Dravmo Scents! I'd like to order: ${p.name} (${p.label}). Please share price & availability.`;
+  return `
+    <article class="card">
+      <div class="card__media">
+        <img src="assets/img/${p.img}" alt="${p.name} by Dravmo Scents" loading="lazy" width="640" height="800">
+        ${p.tag ? `<span class="card__tag">${p.tag}</span>` : ""}
+      </div>
+      <div class="card__body">
+        <p class="card__cat">${p.label}</p>
+        <h3 class="card__name">${p.name}</h3>
+        <p class="card__notes">${p.notes}</p>
+        <div class="card__foot">
+          <span class="card__price">${p.price || "Price on request"}</span>
+          <a class="card__order" href="#" data-wa="${msg.replace(/"/g, "&quot;")}" aria-label="Order ${p.name} on WhatsApp">
+            <svg class="ico"><use href="#i-wa"/></svg>Order
+          </a>
         </div>
-        <div class="card__body">
-          <p class="card__cat">${p.label}</p>
-          <h3 class="card__name">${p.name}</h3>
-          <p class="card__notes">${p.notes}</p>
-          <div class="card__foot">
-            <span class="card__price">${p.price || "Price on request"}</span>
-            <a class="card__order" href="#" data-wa="${msg.replace(/"/g, "&quot;")}">
-              <svg class="ico"><use href="#i-wa"/></svg>Order
-            </a>
-          </div>
-        </div>
-      </article>`;
-  }).join("");
-  wireWhatsApp(grid);
+      </div>
+    </article>`;
 }
 
-function setupFilters() {
-  const buttons = document.querySelectorAll(".filter");
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-selected", b === btn);
-      });
-      document.querySelectorAll(".card").forEach((card) => {
-        const show = f === "all" || card.dataset.cat.split(" ").includes(f);
-        card.classList.toggle("is-hidden", !show);
-        if (show) card.classList.add("is-in");
-      });
-    });
+function renderProducts() {
+  document.querySelectorAll(".products[data-cat]").forEach((grid) => {
+    grid.innerHTML = PRODUCTS.filter((p) => p.cat === grid.dataset.cat).map(cardHTML).join("");
+    wireWhatsApp(grid);
   });
 }
 
@@ -197,7 +136,6 @@ function setupObservers() {
 document.addEventListener("DOMContentLoaded", () => {
   renderProducts();
   wireWhatsApp();
-  setupFilters();
   setupTheme();
   setupNav();
   setupObservers();

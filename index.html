@@ -64,35 +64,50 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero">
+      <div class="hero__deco" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy reveal">
           <p class="eyebrow">Luxury Fragrance House</p>
           <h1 class="hero__title">Undeniable <em>Impact.</em></h1>
-          <p class="hero__lead">Rich perfume oils, signature humra and hand-picked incense — crafted to linger long after you leave the room.</p>
+          <p class="hero__lead">Perfume oils, humra and incense — crafted to linger long after you leave the room.</p>
           <div class="hero__ctas">
             <a href="#" class="btn btn--gold" data-wa="Hello Dravmo Scents! I'd like to place an order.">
               <svg class="ico"><use href="#i-wa"/></svg>Order on WhatsApp
             </a>
-            <a href="#collection" class="btn btn--ghost">Explore Collection</a>
+            <a href="#collection" class="btn btn--ghost">Shop the Collection</a>
           </div>
-          <ul class="hero__stats">
-            <li><strong>12+</strong><span>Signature scents</span></li>
-            <li><strong>Long</strong><span>Lasting oils</span></li>
-            <li><strong>Gift</strong><span>Ready boxes</span></li>
-          </ul>
+          <a href="#collection" class="hero__picks">
+            <span class="hero__avatars" aria-hidden="true">
+              <img src="assets/img/p-oud.webp" alt="" width="48" height="48" />
+              <img src="assets/img/p-empress.webp" alt="" width="48" height="48" />
+              <img src="assets/img/p-royalty.webp" alt="" width="48" height="48" />
+              <img src="assets/img/humra-zainab.webp" alt="" width="48" height="48" />
+            </span>
+            <span class="hero__picks-text">
+              <strong>5 perfume oils · 4 humra</strong>
+              <small>Plus incense &amp; luxury gift sets</small>
+            </span>
+          </a>
         </div>
 
         <div class="hero__media reveal">
-          <div class="hero__frame hero__frame--main">
+          <div class="hero__arch">
             <img src="assets/img/lineup-gold.webp" alt="Dravmo Scents perfume oil lineup — Empress, Royalty, Deep Crush, Classic Man, Oud Al Anwar" width="1024" height="1536" fetchpriority="high" />
           </div>
-          <div class="hero__frame hero__frame--float">
+          <div class="hero__float">
             <img src="assets/img/trio-petals.webp" alt="Oud Al Anwar, Empress and Royalty on gold satin with rose petals" width="1080" height="1084" />
           </div>
-          <div class="hero__badge">
-            <span>Pure</span>
-            <strong>Luxury</strong>
-            <span>Oils</span>
+          <a href="#" class="hero__chip" data-wa="Hello Dravmo Scents! I'd like to order: Oud Al Anwar (Perfume Oil). Please share price & availability.">
+            <img src="assets/img/p-oud.webp" alt="" width="44" height="44" />
+            <span><small>Featured</small><strong>Oud Al Anwar</strong></span>
+            <svg class="ico"><use href="#i-wa"/></svg>
+          </a>
+          <div class="hero__seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="hero__seal-text">
+              <defs><path id="seal-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <text><textPath href="#seal-circle">UNDENIABLE IMPACT · DRAVMO SCENTS ·</textPath></text>
+            </svg>
+            <img src="assets/img/logo.svg" alt="" width="40" height="40" />
           </div>
         </div>
       </div>
@@ -110,20 +125,28 @@
     <section class="section" id="collection">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">The Collection</p>
-          <h2 class="section__title">Signature <em>Scents</em></h2>
-          <p class="section__lead">Tap any product to order it directly on WhatsApp — we'll confirm price, size and delivery with you.</p>
+          <p class="eyebrow">Shop</p>
+          <h2 class="section__title">Our <em>Collection</em></h2>
+          <p class="section__lead">Tap <strong>Order</strong> on any scent and WhatsApp opens with it ready — we'll confirm price, size and delivery with you.</p>
         </header>
 
-        <div class="filters reveal" role="tablist" aria-label="Filter products">
-          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter" data-filter="perfume" role="tab" aria-selected="false">Perfume Oils</button>
-          <button class="filter" data-filter="humra" role="tab" aria-selected="false">Humra</button>
-          <button class="filter" data-filter="home" role="tab" aria-selected="false">Incense &amp; Home</button>
-          <button class="filter" data-filter="gift" role="tab" aria-selected="false">Gift Sets</button>
+        <div class="shelf reveal">
+          <div class="shelf__head">
+            <h3>Perfume Oils</h3>
+            <span class="shelf__hint">Swipe →</span>
+          </div>
+          <div class="products products--5" data-cat="perfume"><!-- rendered by script.js --></div>
         </div>
 
-        <div class="products" id="products"><!-- rendered by script.js --></div>
+        <div class="shelf reveal">
+          <div class="shelf__head">
+            <h3>Humra</h3>
+            <span class="shelf__hint">Swipe →</span>
+          </div>
+          <div class="products products--4" data-cat="humra"><!-- rendered by script.js --></div>
+        </div>
+
+        <p class="shop__more reveal">Also shop <a href="#gifts">Gift Sets</a> &nbsp;·&nbsp; <a href="#home-scents">Incense &amp; Home</a></p>
       </div>
     </section>
 
