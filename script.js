@@ -51,29 +51,55 @@ function wireWhatsApp(root = document) {
 function cardHTML(p) {
   const msg = `Hello Dravmo Scents! I'd like to order: ${p.name} (${p.label}). Please share price & availability.`;
   return `
-    <article class="card">
-      <div class="card__media">
+    <article class="card" data-cat="${p.cat}">
+      <a class="card__media" href="#" data-wa="${msg.replace(/"/g, "&quot;")}" aria-label="Order ${p.name} on WhatsApp">
         <img src="assets/img/${p.img}" alt="${p.name} by Dravmo Scents" loading="lazy" width="640" height="800">
         ${p.tag ? `<span class="card__tag">${p.tag}</span>` : ""}
-      </div>
+        <span class="card__quick"><svg class="ico"><use href="#i-wa"/></svg>Order on WhatsApp</span>
+      </a>
       <div class="card__body">
         <p class="card__cat">${p.label}</p>
         <h3 class="card__name">${p.name}</h3>
         <p class="card__notes">${p.notes}</p>
-        <div class="card__foot">
-          <span class="card__price">${p.price || "Price on request"}</span>
-          <a class="card__order" href="#" data-wa="${msg.replace(/"/g, "&quot;")}" aria-label="Order ${p.name} on WhatsApp">
-            <svg class="ico"><use href="#i-wa"/></svg>Order
-          </a>
-        </div>
+        ${p.price ? `<p class="card__price">${p.price}</p>` : ""}
+        <a class="card__order" href="#" data-wa="${msg.replace(/"/g, "&quot;")}">
+          <svg class="ico"><use href="#i-wa"/></svg>Order
+        </a>
       </div>
     </article>`;
 }
 
+const PROMO_TILE = `
+  <a class="card card--promo" href="#" data-cat="all" data-wa="Hello Dravmo Scents! I'd like to build a gift box.">
+    <span class="card--promo__inner">
+      <img src="assets/img/logo.svg" alt="" width="44" height="44">
+      <span class="card--promo__eyebrow">Gift Box</span>
+      <strong>Build your<br><em>gift set</em></strong>
+      <span class="card--promo__text">Pick any three scents — we'll pack them in a ribboned keepsake box.</span>
+      <span class="card--promo__cta"><svg class="ico"><use href="#i-wa"/></svg>Start order</span>
+    </span>
+  </a>`;
+
 function renderProducts() {
-  document.querySelectorAll(".products[data-cat]").forEach((grid) => {
-    grid.innerHTML = PRODUCTS.filter((p) => p.cat === grid.dataset.cat).map(cardHTML).join("");
-    wireWhatsApp(grid);
+  const grid = document.getElementById("products");
+  grid.innerHTML = PRODUCTS.map(cardHTML).join("") + PROMO_TILE;
+  wireWhatsApp(grid);
+}
+
+function setupFilters() {
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const f = tab.dataset.filter;
+      tabs.forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+        t.setAttribute("aria-selected", t === tab);
+      });
+      document.querySelectorAll("#products .card").forEach((card) => {
+        const show = f === "all" || card.dataset.cat === f || card.dataset.cat === "all";
+        card.hidden = !show;
+      });
+    });
   });
 }
 
@@ -117,6 +143,7 @@ function setupNav() {
 
 /* ---------- Reveal on scroll + autoplay videos ---------- */
 function setupObservers() {
+  if (location.search.includes("static")) { document.documentElement.classList.add("is-static"); document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in")); }
   const reveal = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("is-in"); reveal.unobserve(e.target); }
@@ -136,6 +163,7 @@ function setupObservers() {
 document.addEventListener("DOMContentLoaded", () => {
   renderProducts();
   wireWhatsApp();
+  setupFilters();
   setupTheme();
   setupNav();
   setupObservers();
