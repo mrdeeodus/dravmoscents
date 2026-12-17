@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <script>
     // apply saved theme before paint to avoid a flash
     (function(){try{var t=localStorage.getItem('dravmo-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -64,42 +64,27 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="hero__deco" aria-hidden="true"></div>
-      <div class="container hero__grid">
-        <div class="hero__copy reveal">
-          <p class="eyebrow">Luxury Fragrance House</p>
-          <h1 class="hero__title">Undeniable <em>Impact.</em></h1>
-          <p class="hero__lead">Perfume oils, humra and incense — crafted to linger long after you leave the room.</p>
-          <div class="hero__ctas">
-            <a href="#" class="btn btn--gold" data-wa="Hello Dravmo Scents! I'd like to place an order.">
-              <svg class="ico"><use href="#i-wa"/></svg>Order on WhatsApp
-            </a>
-            <a href="#collection" class="btn btn--ghost">Shop the Collection</a>
-          </div>
-          <ul class="hero__values">
-            <li>Unforgettable</li>
-            <li>Elegant</li>
-            <li>Lasting</li>
-          </ul>
-        </div>
-
-        <div class="hero__media reveal">
-          <div class="hero__arch">
-            <img src="assets/img/trio-petals.webp" alt="Oud Al Anwar, Empress and Royalty perfume oils on gold satin with rose petals" width="1080" height="1084" fetchpriority="high" />
-          </div>
-          <div class="hero__seal" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="hero__seal-text">
-              <defs><path id="seal-circle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
-              <text><textPath href="#seal-circle">UNDENIABLE IMPACT · DRAVMO SCENTS ·</textPath></text>
-            </svg>
-            <img src="assets/img/logo.svg" alt="" width="40" height="40" />
-          </div>
-          <a href="#" class="hero__chip" data-wa="Hello Dravmo Scents! I'd like to order: Oud Al Anwar (Perfume Oil). Please share price & availability.">
-            <img src="assets/img/p-oud.webp" alt="" width="48" height="48" />
-            <span><small>Featured</small><strong>Oud Al Anwar</strong></span>
-            <span class="hero__chip-go" aria-hidden="true"><svg class="ico"><use href="#i-wa"/></svg></span>
+      <div class="container hero__body reveal">
+        <p class="eyebrow">Luxury Fragrance House</p>
+        <h1 class="hero__title">Undeniable <em>Impact.</em></h1>
+        <p class="hero__lead">Perfume oils, humra and incense — crafted to linger long after you leave the room.</p>
+        <div class="hero__ctas">
+          <a href="#" class="btn btn--gold" data-wa="Hello Dravmo Scents! I'd like to place an order.">
+            <svg class="ico"><use href="#i-wa"/></svg>Order on WhatsApp
           </a>
+          <a href="#collection" class="btn btn--ghost">Shop the Collection</a>
         </div>
+      </div>
+      <div class="hero__stage reveal">
+        <a href="#" class="hero__card" aria-label="Order Empress on WhatsApp" data-wa="Hello Dravmo Scents! I'd like to order: Empress (Perfume Oil). Please share price & availability.">
+          <img src="assets/img/p-empress.webp" alt="Empress perfume oil" width="640" height="800" />
+        </a>
+        <a href="#" class="hero__card" aria-label="Order Oud Al Anwar on WhatsApp" data-wa="Hello Dravmo Scents! I'd like to order: Oud Al Anwar (Perfume Oil). Please share price & availability.">
+          <img src="assets/img/p-oud.webp" alt="Oud Al Anwar perfume oil" width="640" height="800" fetchpriority="high" />
+        </a>
+        <a href="#" class="hero__card" aria-label="Order Classic Man on WhatsApp" data-wa="Hello Dravmo Scents! I'd like to order: Classic Man (Perfume Oil). Please share price & availability.">
+          <img src="assets/img/p-classic.webp" alt="Classic Man perfume oil" width="640" height="800" />
+        </a>
       </div>
     </section>
 
@@ -314,6 +299,6 @@
     <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8.1 8.1 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></symbol>
   </svg>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
