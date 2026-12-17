@@ -474,3 +474,13 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+@media (max-width: 380px) {
+  .container { width: calc(100% - 24px); }
+  .brand { gap: .5rem; }
+  .brand img { width: 30px; height: 30px; }
+  .brand__name { font-size: 1.02rem; letter-spacing: .14em; }
+  .brand__sub { letter-spacing: .42em; }
+  .header__actions { gap: .4rem; }
+  .burger { width: 36px; padding: 8px; }
+}
